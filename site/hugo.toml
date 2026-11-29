@@ -1,6 +1,6 @@
 # Change baseURL for your final address. The GitHub workflow overrides it automatically.
 baseURL = "https://YOUR-USER.github.io/YOUR-REPO/"
-title = "Nekonen PBH"
+title = "Nekonečný příběh"
 defaultContentLanguage = "cs"
 disableKinds = ["taxonomy", "term"]
 
