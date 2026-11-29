@@ -1,0 +1,80 @@
+name: Scrape Wix
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"        # every Monday 04:17 UTC; change or delete
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Scrape mode"
+        type: choice
+        options: [auto, incremental, full]
+        default: auto
+
+permissions:
+  contents: write                # push to the "data" branch
+
+concurrency:
+  group: wix-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350         # hard limit on GitHub is 360
+    steps:
+      - uses: actions/checkout@v4          # code from main
+
+      - name: Get previous data (branch "data")
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$URL" data >/dev/null 2>&1; then
+            git clone --branch data --depth 1 "$URL" _data
+            rsync -a --exclude .git --exclude _index.md --exclude .gitkeep _data/ ./
+          else
+            echo "No data branch yet -> first run will be a full scrape"
+            mkdir _data && git -C _data init -b data && git -C _data remote add origin "$URL"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y xvfb
+
+      - name: Scrape
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$MODE" in
+            full) FLAG="--full" ;;
+            incremental) FLAG="--incremental" ;;
+            *) FLAG="" ;;
+          esac
+          # headed Chromium on a virtual display = same behaviour as on your PC
+          xvfb-run -a python wix_scraper.py $FLAG
+
+      - name: Convert to Hugo content
+        run: python wix_to_hugo.py
+
+      - name: Save data to the data branch
+        run: |
+          mkdir -p _data/scraped _data/site/content _data/site/static
+          cp scraped/state.json _data/scraped/
+          rsync -a --exclude _index.md site/content/posts site/content/files _data/site/content/
+          rsync -a --exclude .gitkeep site/static/files _data/site/static/
+          cd _data
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Scrape $(date -u +%F)"
+            git push origin HEAD:data
+          fi
