@@ -5,3 +5,11 @@ site/resources/
 .hugo_build.lock
 __pycache__/
 *.pyc
+
+site/content/posts/*.md
+site/content/files/*.md
+!site/content/posts/_index.md
+!site/content/files/_index.md
+site/static/files/*
+!site/static/files/.gitkeep
+scraped/state.json
