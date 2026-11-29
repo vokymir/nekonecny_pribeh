@@ -1,0 +1,7 @@
+{{ if gt .TotalPages 1 }}
+<nav class="pager">
+  {{ if .HasPrev }}<a href="{{ .Prev.URL }}">← Novější</a>{{ end }}
+  <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+  {{ if .HasNext }}<a href="{{ .Next.URL }}">Starší →</a>{{ end }}
+</nav>
+{{ end }}

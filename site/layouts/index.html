@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section id="hledat">
+  <link href="{{ "pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
+  <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
+  <div id="search"></div>
+  <noscript>Vyhledávání vyžaduje JavaScript.</noscript>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      new PagefindUI({
+        element: "#search",
+        showImages: false,
+        showSubResults: true,
+        translations: {
+          placeholder: "Hledat v příspěvcích a souborech…",
+          clear_search: "Smazat",
+          load_more: "Další výsledky",
+          search_label: "Hledat",
+          filters_label: "Filtry",
+          zero_results: "Nic nenalezeno pro [SEARCH_TERM]",
+          many_results: "[COUNT] výsledků pro [SEARCH_TERM]",
+          one_result: "[COUNT] výsledek pro [SEARCH_TERM]",
+          searching: "Hledám [SEARCH_TERM]…"
+        }
+      });
+    });
+  </script>
+</section>
+
+<section>
+  <h2>Nejnovější příspěvky</h2>
+  <ul class="items">
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+    {{ range first 10 $posts.ByDate.Reverse }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+  <p><a href="{{ "posts/" | relURL }}">Všechny příspěvky →</a> · <a href="{{ "files/" | relURL }}">Všechny soubory →</a></p>
+</section>
+{{ end }}

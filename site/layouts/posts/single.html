@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article data-pagefind-body>
+  <meta data-pagefind-filter="typ[content]" content="Příspěvek">
+  <h1>{{ .Title }}</h1>
+  {{ if site.Params.showDates }}<p class="meta"><time>{{ .Date.Format "2. 1. 2006" }}</time></p>{{ end }}
+  <div class="content">{{ .Content }}</div>
+</article>
+<p><a href="{{ "posts/" | relURL }}">← Všechny příspěvky</a></p>
+{{ end }}

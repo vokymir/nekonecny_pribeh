@@ -1,0 +1,16 @@
+{
+    "site": "https://dorka36.wixsite.com/nekonenpbh",
+    "blockPrimaryFolder": "nekonenpbh",
+
+    "mode": "auto",
+    "stopAfterKnown": 5,
+
+    "wait": 3,
+    "initialWait": 12,
+    "headless": false,
+    "forceDownloadAgain": false,
+
+    "dataDir": "scraped",
+    "hugoDir": "site",
+    "extractDocumentText": true
+}

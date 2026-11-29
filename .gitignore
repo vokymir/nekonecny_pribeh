@@ -1,0 +1,7 @@
+# raw rendered Wix pages: big, re-creatable. scraped/state.json IS committed (it is the incremental cache)
+scraped/pages/
+site/public/
+site/resources/
+.hugo_build.lock
+__pycache__/
+*.pyc

@@ -1,0 +1,4 @@
+playwright>=1.40
+beautifulsoup4>=4.12
+markdownify>=0.12
+pypdf>=4.0

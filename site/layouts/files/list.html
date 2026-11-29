@@ -1,0 +1,14 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ $p := .Paginate (.Pages.ByTitle) }}
+<ul class="items">
+  {{ range $p.Pages }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="meta">{{ upper .Params.ext }}{{ with .Params.size }}, {{ . }}{{ end }}</span>
+      · <a href="{{ .Params.file | relURL }}" download>stáhnout</a>
+    </li>
+  {{ end }}
+</ul>
+{{ partial "pager.html" $p }}
+{{ end }}

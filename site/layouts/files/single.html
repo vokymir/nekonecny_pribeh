@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article data-pagefind-body>
+  <meta data-pagefind-filter="typ[content]" content="Soubor">
+  <h1>{{ .Title }}</h1>
+  <p><a class="button" href="{{ .Params.file | relURL }}" download>Stáhnout ({{ upper .Params.ext }}{{ with .Params.size }}, {{ . }}{{ end }})</a></p>
+  {{ with .Params.posts }}
+    <p class="meta">Zmíněno v:
+      {{ range $i, $slug := . }}{{ if $i }}, {{ end }}{{ with site.GetPage (printf "/posts/%s" $slug) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+    </p>
+  {{ end }}
+  {{ with .Content }}
+    <details>
+      <summary>Text dokumentu</summary>
+      <div class="doc-text">{{ . }}</div>
+    </details>
+  {{ end }}
+</article>
+<p><a href="{{ "files/" | relURL }}">← Všechny soubory</a></p>
+{{ end }}

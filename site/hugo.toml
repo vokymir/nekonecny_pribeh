@@ -1,0 +1,15 @@
+# Change baseURL for your final address. The GitHub workflow overrides it automatically.
+baseURL = "https://YOUR-USER.github.io/YOUR-REPO/"
+title = "Nekonen PBH"
+defaultContentLanguage = "cs"
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+  pagerSize = 50
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[params]
+  description = "Archiv příspěvků a dokumentů"
+  showDates = false   # titles already contain the date; set true to show the date next to them
