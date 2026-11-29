@@ -2,7 +2,7 @@ name: Build site and deploy to "pages" branch
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_run:                  # rebuild after every scrape
     workflows: ["Scrape Wix"]
