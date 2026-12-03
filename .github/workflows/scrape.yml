@@ -2,7 +2,7 @@ name: Scrape Wix
 
 on:
   schedule:
-    - cron: "17 4 * * 1"        # every Monday 04:17 UTC; change or delete
+    - cron: "17 4 * * *"        # every day 04:17 UTC; change or delete
   workflow_dispatch:
     inputs:
       mode:
